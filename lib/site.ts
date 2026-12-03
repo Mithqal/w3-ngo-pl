@@ -40,7 +40,7 @@ export const BANK: { holder: string; bank: string; accounts: { currency: string;
 export const DONATE_URL = ''
 
 /** Board portraits — square crops in /public/images/team/. Empty = placeholder. */
-export const TEAM_PHOTOS: string[] = ['', '']
+export const TEAM_PHOTOS: string[] = ['/images/team/barbara.jpg', '/images/team/tekla.jpg']
 
 /** Third-party photos used on the site, with the attribution their licences require. */
 export const PHOTOS = {
