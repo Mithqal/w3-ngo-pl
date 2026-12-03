@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+public/hid-logo-source.png
+.claude/
+
+.vercel
+.env*
+!.env.example
