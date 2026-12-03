@@ -1,16 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Shell, { Social } from '@/components/Shell'
-import { EventCard, NewsCard, ProjectCard } from '@/components/Cards'
-import { Partners, SupportBand, Values } from '@/components/Blocks'
+import Shell from '@/components/Shell'
+import ContactForm from '@/components/ContactForm'
 import Photo from '@/components/Photo'
-import { Arrow } from '@/components/Icons'
-import { PROJECTS, latestNews, upcomingEvents } from '@/lib/content'
-import { LOCALES, getDict, href, isLocale, type Locale } from '@/lib/i18n'
+import { ValueIcon } from '@/components/Icons'
+import { LOCALES, THEMES, getDict, href, isLocale, type Locale } from '@/lib/i18n'
 import { JsonLd, pageMeta } from '@/lib/seo'
-import { CONTACT_EMAIL, ORG, SITE, SOCIAL } from '@/lib/site'
-
-export const revalidate = 86400 // upcoming / past events roll over daily
+import { CONTACT_EMAIL, ORG, PHOTOS, SITE, SOCIAL, TEAM_PHOTOS } from '@/lib/site'
 
 const homePaths = Object.fromEntries(LOCALES.map(l => [l, `/${l}`])) as Record<Locale, string>
 
@@ -21,14 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return pageMeta({ lang, title: t.meta.title, description: t.meta.description, paths: homePaths })
 }
 
+/** One-pager placeholder: hero → activities → about → join. */
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
   const t = getDict(lang)
-  const h = t.home
-  const upcoming = upcomingEvents().slice(0, 4)
-  // Fill the row with an ongoing project when fewer than four events are announced.
-  const fillers = PROJECTS.filter(p => p.ongoing).slice(0, Math.max(0, 4 - upcoming.length))
+  const h = t.home, a = t.about, o = t.onepager, j = t.join
 
   return (
     <Shell lang={lang}>
@@ -47,12 +41,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <p className="lead">{h.lead}</p>
             <p className="sub">{h.sub}</p>
             <div className="btn-row">
-              <a className="btn btn-red" href={href(lang, 'about')}>{h.ctaAbout}</a>
-              <a className="btn btn-ghost" href={href(lang, 'programs')}>{h.ctaPrograms}</a>
+              <a className="btn btn-red" href="#join">{t.nav.join}</a>
+              <a className="btn btn-ghost" href="#about">{t.nav.about}</a>
             </div>
           </div>
           <div className="hero-media">
-            <Photo alt={h.heroPhoto} label={h.heroPhoto} tint="green" priority sizes="(max-width: 1080px) 100vw, 50vw" />
+            <Photo src={PHOTOS.hero.src} alt={PHOTOS.hero.alt[lang]} priority sizes="(max-width: 1080px) 100vw, 50vw" />
             <figure className="quote" lang="pl">
               <p>{h.quote}</p>
               <p lang={lang}>{h.quoteSub}</p>
@@ -61,65 +55,75 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <section className="section-tight alt" aria-label={h.valuesLabel}>
-        <div className="wrap reveal"><Values lang={lang} /></div>
-      </section>
-
-      <section className="section" aria-labelledby="upcoming">
+      <section className="section alt anchor" id="activities" aria-labelledby="activities-title">
         <div className="wrap">
-          <div className="section-head reveal">
+          <div className="section-head center reveal">
             <div>
-              <p className="eyebrow">{h.upcomingEyebrow}</p>
-              <h2 id="upcoming" className="h2">{h.upcomingTitle}</h2>
+              <p className="eyebrow">{o.activitiesEyebrow}</p>
+              <h2 id="activities-title" className="h2">{o.activitiesTitle}</h2>
             </div>
-            <a className="more-link" href={href(lang, 'programs')}>{h.allPrograms} <Arrow className="ic" /></a>
           </div>
-          {upcoming.length + fillers.length > 0 ? (
-            <div className="grid grid-4 reveal">
-              {upcoming.map(e => <EventCard key={e.id} e={e} lang={lang} />)}
-              {fillers.map(p => <ProjectCard key={p.id} p={p} lang={lang} />)}
-            </div>
-          ) : (
-            <div className="empty">{h.noUpcoming} <Social className="center" /></div>
-          )}
+          <ul className="activities reveal">
+            {THEMES.map(k => (
+              <li key={k} className="activity">
+                <ValueIcon theme={k} className="value-ic" />
+                <div>
+                  <h3>{t.themes[k]}</h3>
+                  <span className="rule" aria-hidden="true" />
+                  <p>{o.activities[k]}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section alt" aria-labelledby="about-teaser">
-        <div className="wrap split">
-          <Photo alt={h.aboutPhoto} label={h.aboutPhoto} tint="red" ratio="4 / 3" className="reveal" />
+      <section className="section anchor" id="about" aria-labelledby="about-title">
+        <div className="wrap about-grid">
           <div className="reveal">
-            <p className="eyebrow">{h.aboutEyebrow}</p>
-            <h2 id="about-teaser" className="h2">{h.aboutTitle}</h2>
-            <div className="prose">{h.aboutText.map((p, i) => <p key={i}>{p}</p>)}</div>
-            <div className="btn-row">
-              <a className="btn btn-green" href={href(lang, 'about')}>{h.aboutCta}</a>
-              <a className="more-link" href={`${href(lang, 'about')}#documents`}>{h.docsCta} <Arrow className="ic" /></a>
+            <p className="eyebrow">{a.eyebrow}</p>
+            <h2 id="about-title" className="h2">{a.tagline}</h2>
+            <div className="prose">
+              <p className="lead">{a.intro[0]}</p>
+              <p>{a.intro[1]}</p>
+              <p>{a.blocks[1].p[0]}</p>
             </div>
           </div>
+          <Photo src={PHOTOS.about.src} alt={PHOTOS.about.alt[lang]} ratio="4 / 3" className="reveal" sizes="(max-width: 1080px) 100vw, 45vw" />
         </div>
-      </section>
-
-      <section className="section-tight paper">
-        <div className="wrap reveal"><Partners lang={lang} title={h.partnersTitle} /></div>
-      </section>
-
-      <section className="section" aria-labelledby="latest-news">
         <div className="wrap">
-          <div className="section-head reveal">
-            <div>
-              <p className="eyebrow">{h.newsEyebrow}</p>
-              <h2 id="latest-news" className="h2">{h.newsTitle}</h2>
-            </div>
-            <a className="more-link" href={href(lang, 'news')}>{h.allNews} <Arrow className="ic" /></a>
-          </div>
-          <div className="grid grid-3 reveal">
-            {latestNews(3).map(n => <NewsCard key={n.id} n={n} lang={lang} />)}
+          <p className="motto reveal">{a.motto}</p>
+          <h3 className="h3 reveal" style={{ textAlign: 'center', margin: '0 0 var(--space-l)' }}>{a.teamTitle}</h3>
+          <div className="team">
+            {a.team.map((m, i) => (
+              <article key={m.name} className="member reveal">
+                <Photo src={TEAM_PHOTOS[i] || undefined} alt={`${a.portrait}: ${m.name}`} tint="cream" ratio="1 / 1" sizes="11rem" />
+                <h3>{m.name}</h3>
+                <p className="role">{m.role}</p>
+                <p>{m.bio}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <SupportBand lang={lang} />
+      <section className="section alt anchor" id="join" aria-labelledby="join-title">
+        <div className="wrap">
+          <div className="prose reveal">
+            <p className="eyebrow">{o.joinEyebrow}</p>
+            <h2 id="join-title" className="h2" style={{ marginTop: 0 }}>{o.joinTitle}</h2>
+            <p>{j.intro}</p>
+          </div>
+          <ul className="join-audiences reveal">
+            {j.audiences.map(x => <li key={x.h}><h3>{x.h}</h3><p>{x.p}</p></li>)}
+          </ul>
+          <div className="form-card reveal" id="form" style={{ marginTop: 'var(--space-2xl)', maxWidth: '48rem', marginInline: 'auto' }}>
+            <h3 className="h3" style={{ marginTop: 0 }}>{j.formTitle}</h3>
+            <p className="muted">{j.formIntro}</p>
+            <ContactForm kind="join" f={t.form} lang={lang} contact={CONTACT_EMAIL} privacyHref={href(lang, 'privacy')} />
+          </div>
+        </div>
+      </section>
     </Shell>
   )
 }

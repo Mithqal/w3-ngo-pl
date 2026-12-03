@@ -219,6 +219,19 @@ const hu = {
     cookies: 'Az oldal nem használ sütiket; a látogatottságot sütik nélkül, anonim módon mérjük.',
     team: 'Csapatunk', partners: 'Partnereink', docs: 'Dokumentumok',
   },
+  onepager: {
+    nav: { activities: 'Tevékenységünk', about: 'Rólunk', join: 'Csatlakozz' },
+    activitiesEyebrow: 'Tevékenységünk', activitiesTitle: 'Öt terület, egy közösség',
+    activities: {
+      community: 'Találkozókat és közös programokat szervezünk, és építjük a magyar és lengyel közösségek személyes kapcsolatait.',
+      culture: 'Ápoljuk a magyar és lengyel hagyományokat – koncertekkel, néptánccal, ünnepekkel és kiállításokkal.',
+      volunteering: 'Programjainkat önkénteseinkkel közösen valósítjuk meg – mindenki hozzá tud tenni valamit.',
+      future: 'Megszólítjuk a fiatalokat: oktatási, nyelvi és ifjúsági programok a következő generációnak.',
+      erasmus: 'Nemzetközi csereprogramok és együttműködések magyar, lengyel és európai partnerekkel.',
+    } as Record<Theme, string>,
+    joinEyebrow: 'Csatlakozz', joinTitle: 'Építsd velünk a közösséget',
+    credits: 'Fotók',
+  },
   notFound: { title: 'Az oldal nem található', text: 'Lehet, hogy az oldal elköltözött vagy megszűnt.', home: 'Vissza a főoldalra' },
 }
 
@@ -413,6 +426,19 @@ const pl: Dict = {
     cookies: 'Serwis nie używa plików cookie; statystyki odwiedzin zbieramy anonimowo, bez cookies.',
     team: 'Zespół', partners: 'Partnerzy', docs: 'Dokumenty',
   },
+  onepager: {
+    nav: { activities: 'Czym się zajmujemy', about: 'O nas', join: 'Dołącz' },
+    activitiesEyebrow: 'Czym się zajmujemy', activitiesTitle: 'Pięć obszarów, jedna wspólnota',
+    activities: {
+      community: 'Organizujemy spotkania i wspólne wydarzenia oraz budujemy osobiste więzi między społecznościami węgierską i polską.',
+      culture: 'Pielęgnujemy tradycje węgierskie i polskie – koncertami, tańcem ludowym, świętami i wystawami.',
+      volunteering: 'Nasze działania realizujemy razem z wolontariuszami – każdy może wnieść coś od siebie.',
+      future: 'Docieramy do młodych ludzi: programy edukacyjne, językowe i młodzieżowe dla kolejnego pokolenia.',
+      erasmus: 'Międzynarodowe wymiany i współpraca z partnerami z Węgier, Polski i całej Europy.',
+    },
+    joinEyebrow: 'Dołącz', joinTitle: 'Twórz z nami wspólnotę',
+    credits: 'Zdjęcia',
+  },
   notFound: { title: 'Nie znaleziono strony', text: 'Strona mogła zostać przeniesiona lub usunięta.', home: 'Wróć na stronę główną' },
 }
 
@@ -604,6 +630,19 @@ const en: Dict = {
     org: 'Association', info: 'Information', contact: 'Contact', rights: 'All rights reserved.',
     cookies: 'This site uses no cookies; visits are measured anonymously without cookies.',
     team: 'Team', partners: 'Partners', docs: 'Documents',
+  },
+  onepager: {
+    nav: { activities: 'What we do', about: 'About us', join: 'Join us' },
+    activitiesEyebrow: 'What we do', activitiesTitle: 'Five areas, one community',
+    activities: {
+      community: 'We organise meet-ups and shared events, and build personal ties between the Hungarian and Polish communities.',
+      culture: 'We keep Hungarian and Polish traditions alive – with concerts, folk dance, celebrations and exhibitions.',
+      volunteering: 'Our programmes are run together with our volunteers – everyone can contribute something.',
+      future: 'We reach out to young people: educational, language and youth programmes for the next generation.',
+      erasmus: 'International exchanges and partnerships with Hungarian, Polish and European partners.',
+    },
+    joinEyebrow: 'Join us', joinTitle: 'Build the community with us',
+    credits: 'Photos',
   },
   notFound: { title: 'Page not found', text: 'The page may have moved or no longer exists.', home: 'Back to the home page' },
 }
