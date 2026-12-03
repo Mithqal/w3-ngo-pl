@@ -38,3 +38,22 @@ export const BANK: { holder: string; bank: string; accounts: { currency: string;
 
 /** Online one-off payment link (provider to be chosen — e.g. Przelewy24, PayU, Stripe Payment Link). Empty = "coming soon". */
 export const DONATE_URL = ''
+
+/** Board portraits — square crops in /public/images/team/. Empty = placeholder. */
+export const TEAM_PHOTOS: string[] = ['', '']
+
+/** Third-party photos used on the site, with the attribution their licences require. */
+export const PHOTOS = {
+  hero: {
+    src: '/images/warsaw-old-town.jpg',
+    alt: { pl: 'Rynek Starego Miasta w Warszawie z pomnikiem Syrenki', hu: 'A varsói Óváros piactere a Szirén-szoborral', en: 'Warsaw Old Town Market Square with the Mermaid statue' },
+    credit: 'Adrian Grycuk', license: 'CC BY-SA 3.0 PL', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en',
+    source: 'https://commons.wikimedia.org/wiki/File:Pomnik_Syreny_i_strona_Dekerta_Rynek_Starego_Miasta_w_Warszawie_2020.jpg',
+  },
+  about: {
+    src: '/images/lowicz-costume.jpg',
+    alt: { pl: 'Haftowane stroje ludowe z Łowicza', hu: 'Hímzett łowiczi lengyel népviselet', en: 'Embroidered Łowicz folk costumes from Poland' },
+    credit: 'Emilia Wiśniewska', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:%C5%81owicz_traditional_costume,_Poland_01.jpg',
+  },
+} as const
