@@ -1,5 +1,5 @@
 import { getDict, href, LOCALES, type Locale } from '@/lib/i18n'
-import { CONTACT_EMAIL, ORG, PHOTOS, SOCIAL, STAGING } from '@/lib/site'
+import { CONTACT_EMAIL, ORG, PHOTOS, SOCIAL } from '@/lib/site'
 import SiteHeader from './SiteHeader'
 import Reveal from './Reveal'
 import { Facebook, Instagram, LinkedIn, Mail } from './Icons'
@@ -56,7 +56,6 @@ export default function Shell({ lang, alternates, children }: { lang: Locale; al
   return (
     <>
       <a className="skip" href="#main">{t.skip}</a>
-      {STAGING && <div className="staging" role="note">{t.staging}</div>}
       <SiteHeader t={t} lang={lang} home={href(lang)} alternates={alt} />
       <main id="main" tabIndex={-1}>{children}</main>
       <Footer lang={lang} />
