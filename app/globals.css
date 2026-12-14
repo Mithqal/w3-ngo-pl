@@ -484,7 +484,7 @@ main:focus { outline: none; }
 @media (max-width: 1200px) { .activities { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1080px) {
   .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-grid .photo { position: static; }
+  .about-grid .photo { position: relative; top: auto; }
   .footer-onepager { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-onepager .footer-brand { grid-column: 1 / -1; }
   .join-audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
